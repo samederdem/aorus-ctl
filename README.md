@@ -23,8 +23,7 @@ make
 ## Install
 
 ```bash
-make install          # installs to /usr/local/bin
-make install PREFIX=~/.local
+make install
 ```
 
 Write commands require `sudo` as they write to sysfs nodes owned by root.
