@@ -184,6 +184,14 @@ static int cmd_fan_mode(const char *arg) {
         return -1;
     }
 
+    /*
+     * Always pass through normal mode (0) before switching to the target mode.
+     * The kernel driver requires this to properly transition between modes,
+     * especially when switching into or out of custom/auto/fixed.
+     */
+    if (mode != 0) {
+        if (sysfs_write_int(NODE_FAN_MODE, 0) < 0) return -1;
+    }
     if (sysfs_write_int(NODE_FAN_MODE, mode) < 0) return -1;
     printf("Fan mode set to %d (%s)\n", mode, FAN_MODE_NAMES[mode]);
     return 0;
